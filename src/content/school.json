@@ -1,0 +1,45 @@
+{
+  "ceilingMeters": 3.4,
+  "rooms": {
+    "class104": [0, 0, 10, 10],
+    "west": [10, 0, 14, 24],
+    "library": [14, 0, 28, 10],
+    "av": [28, 0, 36, 10],
+    "cross": [14, 10, 28, 14],
+    "east": [28, 10, 32, 24],
+    "science": [14, 14, 28, 24],
+    "gym": [10, 24, 32, 40],
+    "exit": [18, 40, 24, 44]
+  },
+  "openings": [
+    ["class104", "west", 10, 7, 2, "revealed"],
+    ["west", "library", 14, 3, 2, null],
+    ["west", "cross", 14, 12, 3, null],
+    ["cross", "library", 18, 10, 2, null],
+    ["library", "av", 28, 6, 2, "lessonDone"],
+    ["av", "east", 30, 10, 2, "powered"],
+    ["cross", "east", 28, 12, 3, "powered"],
+    ["east", "science", 28, 19, 2, "powered"],
+    ["science", "west", 14, 19, 2, "lockBroken"],
+    ["west", "gym", 12, 24, 2.4, "lockBroken"],
+    ["east", "gym", 30, 24, 2.4, "lockBroken"],
+    ["gym", "exit", 21, 40, 3, "defeated"]
+  ],
+  "points": {
+    "sam": [5, 6], "teacher": [5, 1.8], "retryDoor": [7.5, 7],
+    "lockerA": [18.5, 1.5], "lockerB": [25, 8.5],
+    "lockerWest": [11, 16], "lockerEast": [31, 16],
+    "recorder": [34, 4], "caster": [19, 16],
+    "receiver": [23, 15], "driver": [23, 16], "lock": [14.2, 19],
+    "anchorA": [11, 32], "anchorB": [21, 25], "anchorC": [31, 36],
+    "escape": [21, 42]
+  },
+  "cover": [
+    ["library", 16, 1.5, 16.7, 6, 2.3],
+    ["library", 21, 4, 21.7, 9, 2.3],
+    ["science", 18, 18, 24, 19, 1.25],
+    ["gym", 15, 28, 16, 35, 2.4],
+    ["gym", 25, 29, 26, 36, 2.4],
+    ["gym", 18, 36, 22, 37, 2.1]
+  ]
+}

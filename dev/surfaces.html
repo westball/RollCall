@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>surf</title><style>body{margin:0;background:#222;color:#fff}canvas{display:inline-block}</style><script type="module">
+import { buildSurfaces } from '/src/view/surfaces.ts';
+window.go = q => { const s = buildSurfaces(q); window.s = s; return { ms: s.ms, mb: s.mb }; };
+window.put = (name, S = 620) => { document.body.replaceChildren(); const x = s[name]; for (const k of ['map', 'normalMap']) { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); let im = x[k].image; if (im.data) { const d = document.createElement('canvas'); d.width = im.width; d.height = im.height; d.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(im.data), im.width, im.height), 0, 0); im = d; g.translate(0, S); g.scale(1, -1); } g.drawImage(im, 0, 0, S, S); document.body.append(c); } };
+document.title = 'ready';
+</script>

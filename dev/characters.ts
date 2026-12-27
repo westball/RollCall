@@ -1,0 +1,24 @@
+import * as THREE from 'three';
+import * as C from '../src/view/characters.ts';
+import * as Vale from '../src/view/vale.ts';
+import * as Kids from '../src/view/kids.ts';
+import * as People from '../src/view/people.ts';
+import * as RigKit from '../src/view/rig.ts';
+import { detailMaterial } from '../src/view/detail.ts';
+import { setProbe } from '../src/view/lit.ts';
+import type { State } from '../src/game/types.ts';
+import { ViewModel } from '../src/view/viewmodel.ts';
+import { Fx } from '../src/view/fx.ts';
+import { Outro } from '../src/view/outro.ts';
+const cv = document.querySelector('canvas')!, r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15; r.setSize(1280, 720, false);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x15171c);
+const cam = new THREE.PerspectiveCamera(50, 1280 / 720, 0.02, 80);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x55524a })); scene.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshStandardMaterial({ color: 0x2f5a47 })); wall.position.set(5, 1.6, 0.05); scene.add(wall);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 0.5); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xfff0dc, 1.6); key.position.set(-2, 3, -3); scene.add(key);
+export const state = (o: any = {}): State => ({ tick: 0, phase: 'intro', facts: new Set(), broken: new Set(), ...o, intro: { step: 'yourTurn', t: 0, ...o.intro }, player: { pos: { x: 5, z: 6 }, eye: 1.55, room: 'class104', weapon: null, pulseCharges: 2, echoCooldown: 0, pulseRecharge: 0, hidden: null, speed: 0, yaw: 0, pitch: 0, ...o.player },
+  teacher: { pos: { x: 5, z: 1.8 }, yaw: 0, speed: 0, mode: 'attendance', t: 0, travelled: 0, reach: 0, immune: 0, lesson: null, recog: 0, canSee: false, room: 'class104', ...o.teacher }, anchors: {}, decoy: null }) as any;
+(window as any).H = { THREE, C, Vale, Kids, People, RigKit, detailMaterial, setProbe, ViewModel, Fx, Outro, r, scene, cam, hemi, key, wall, floor, state, look(p: number[], t: number[], fov = 50) { cam.fov = fov; cam.updateProjectionMatrix(); cam.position.set(...p as [number, number, number]); cam.lookAt(...t as [number, number, number]); }, draw(c = cam, s = scene) { r.render(s, c); return { ...r.info.render }; } };
+document.title = 'ready';

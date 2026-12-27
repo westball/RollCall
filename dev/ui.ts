@@ -1,0 +1,14 @@
+import { UI } from '../src/ui/ui.ts';
+import { Controls } from '../src/ui/input.ts';
+import { defaultSettings } from '../src/ui/settings.ts';
+import { goalFor } from '../src/game/goals.ts';
+import { createGame } from '../src/game/step.ts';
+import type { EventBody, State } from '../src/game/types.ts';
+const log: string[] = [], h = (n: string) => () => { log.push(n); };
+const ui = new UI(document.getElementById('ui')!, { start: h('start'), continueRun: h('continue'), skipIntro: h('skip'), resume: h('resume'), retry: h('retry'), replay: h('replay'), toTitle: h('title'), settings: s => log.push(JSON.stringify(s)) });
+const st: State = createGame(1).state;
+Object.assign(st, { phase: 'play', facts: new Set(['revealed', 'lessonDone', 'powered', 'hasEcho', 'caseOpen', 'hasPulse']), captures: 1 });
+Object.assign(st.player, { pos: { x: 12, z: 12 }, yaw: 0, stamina: 0.6, sprinting: true, room: 'west', visited: new Set(['class104', 'west', 'library', 'cross', 'av']), weapon: 'pulse', echoCooldown: 2, pulseCharges: 1 });
+Object.assign(st.teacher, { pos: { x: 20, z: 12 }, mode: 'patrol', recog: 0.7, lesson: null }); Object.assign(st.scan, { phase: 'listen', t: 1, next: 0, clueSent: false });
+const ctl = new Controls(document.getElementById('view') as HTMLCanvasElement, defaultSettings);
+Object.assign(window, { ui, st, log, ctl, ev: (e: EventBody) => ui.event({ ...e, id: 0, tick: 0 }, st), hud: (o = {}) => ui.hud(st, { prompt: { verb: 'Hide', target: 'x' }, goal: goalFor(st), aim: null, eye: { x: st.player.pos.x, y: 1.6, z: st.player.pos.z, yaw: st.player.yaw, pitch: 0, fov: 72 }, dt: 0.016, listenerYaw: 0, drag: false, ...o }) });

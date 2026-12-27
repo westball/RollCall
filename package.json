@@ -1,0 +1,33 @@
+{
+  "name": "roll-call",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "single": "npm run build && node tools/inline.mjs",
+    "pages": "npm run build && node tools/inline.mjs dist docs/index.html"
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/gochi-hand": "^5.3.1",
+    "@fontsource/graduate": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
